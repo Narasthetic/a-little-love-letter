@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf1ef">
+  <meta name="description" content="A little love letter, made just for you.">
+  <title>A Little Love Letter ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --blush: #fbf1ef;
+      --rose: #cf8792;
+      --rose-deep: #b96d7c;
+      --ink: #6b5051;
+      --paper: #fffdf8;
+      --line: rgba(202, 151, 151, .18);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--blush);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .page {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 26px 18px;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.78) 0, rgba(255,255,255,.38) 31%, transparent 68%),
+        var(--blush);
+    }
+    .scene {
+      width: min(100%, 660px);
+      min-height: min(690px, calc(100svh - 52px));
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .invitation {
+      position: absolute;
+      z-index: 2;
+      top: calc(50% - 194px);
+      left: 0;
+      width: 100%;
+      margin: 0;
+      color: #95797a;
+      text-align: center;
+      font-size: clamp(16px, 2.2vw, 19px);
+      letter-spacing: .025em;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .envelope-button {
+      width: min(76vw, 390px);
+      aspect-ratio: 1.56;
+      position: relative;
+      z-index: 3;
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 19px 18px rgba(119, 71, 77, .16));
+      transition: opacity .5s ease .64s, transform .75s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+    }
+    .envelope-button:hover { filter: drop-shadow(0 23px 21px rgba(119, 71, 77, .19)); }
+    .envelope-button:focus-visible, .reopen:focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 7px;
+    }
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #e8b5b8, #d9949f 80%);
+      box-shadow: inset 0 1px rgba(255,255,255,.48), inset 0 -2px rgba(146,77,87,.08);
+    }
+    .envelope-body::before, .envelope-body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .envelope-body::before {
+      background: linear-gradient(35deg, transparent 49.6%, rgba(177,101,113,.25) 50%, transparent 50.4%),
+                  linear-gradient(-35deg, transparent 49.6%, rgba(255,238,237,.4) 50%, transparent 50.4%);
+    }
+    .envelope-body::after {
+      background: linear-gradient(0deg, rgba(161,87,99,.10), transparent 63%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    }
+    .flap {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 58%;
+      transform-origin: 50% 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(160deg, #edc0c1, #d9919b);
+      filter: drop-shadow(0 2px 2px rgba(133,74,83,.1));
+      transition: transform .58s cubic-bezier(.24,.68,.22,1), z-index .01s .3s;
+    }
+    .seal {
+      position: absolute;
+      z-index: 5;
+      top: 54%;
+      left: 50%;
+      display: grid;
+      width: 45px;
+      height: 45px;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.57);
+      border-radius: 50%;
+      color: #fff8f5;
+      background: #c97987;
+      box-shadow: 0 4px 9px rgba(115,63,72,.19), inset 0 1px rgba(255,255,255,.3);
+      font-size: 25px;
+      transition: opacity .2s ease, transform .25s ease;
+    }
+    .open-label {
+      position: absolute;
+      top: calc(100% + 25px);
+      left: 0;
+      width: 100%;
+      color: #a36f76;
+      text-align: center;
+      font: 500 14px/1.4 system-ui, sans-serif;
+      letter-spacing: .07em;
+    }
+    .paper {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: min(78vw, 390px, calc((100svh - 178px) * .7048));
+      aspect-ratio: 148 / 210;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 3px 4px 3px 3px;
+      color: var(--rose-deep);
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 28px, transparent 29px);
+      box-shadow: 0 20px 48px rgba(107,74,70,.18), 0 2px 5px rgba(107,74,70,.1);
+      opacity: 0;
+      transform: translate(-50%, -50%) translateY(74px) scale(.75);
+      transition: opacity .4s ease, transform .86s cubic-bezier(.18,.75,.25,1) .18s;
+      pointer-events: none;
+    }
+    .paper::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 11%;
+      width: 1px;
+      background: rgba(222, 175, 174, .22);
+    }
+    .love-message {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 0 7%;
+      color: #ca7887;
+      text-align: center;
+      font: 400 clamp(65px, 15.8vw, 100px)/.95 'Allura', 'Segoe Script', 'Brush Script MT', cursive;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+      text-shadow: 0 .5px rgba(147,75,88,.12);
+    }
+    .doodle {
+      position: absolute;
+      z-index: 1;
+      width: 37px;
+      height: 38px;
+      overflow: visible;
+      fill: none;
+      stroke: #d58c97;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .8;
+    }
+    .doodle.one { top: 23%; left: 18%; transform: rotate(-13deg); }
+    .doodle.two { top: 25%; right: 15%; width: 30px; height: 31px; transform: rotate(12deg); opacity: .63; }
+    .doodle.three { bottom: 22%; right: 22%; width: 25px; height: 26px; transform: rotate(-8deg); opacity: .56; }
+    .reopen {
+      position: absolute;
+      z-index: 4;
+      top: calc(50% + min(40vw, 200px) + 52px);
+      left: 50%;
+      padding: 9px 13px;
+      border: 0;
+      color: #9a7377;
+      background: transparent;
+      font: 500 13px system-ui, sans-serif;
+      letter-spacing: .035em;
+      cursor: pointer;
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity .35s ease .75s, transform .35s ease .75s;
+      pointer-events: none;
+    }
+    .reopen:hover { color: var(--rose-deep); }
+    .scene.is-open .invitation { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    .scene.is-open .flap { transform: rotateX(180deg); z-index: 0; }
+    .scene.is-open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+    .scene.is-open .envelope-button { opacity: 0; transform: translateY(105px) scale(.86); pointer-events: none; }
+    .scene.is-open .paper { z-index: 3; opacity: 1; transform: translate(-50%, -50%) translateY(-7px) scale(1); pointer-events: auto; }
+    .scene.is-open .reopen { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-height: 650px) {
+      .scene { min-height: calc(100svh - 36px); }
+      .invitation { top: calc(50% - 163px); }
+      .envelope-button { width: min(66vw, 330px); }
+      .reopen { top: calc(50% + min(35vw, 168px) + 45px); }
+    }
+    @media (max-width: 420px) {
+      .scene { min-height: calc(100svh - 36px); }
+      .invitation { top: calc(50% - 180px); }
+      .open-label { top: calc(100% + 21px); }
+      .paper { width: min(82vw, calc((100svh - 178px) * .7048)); }
+      .love-message { font-size: clamp(59px, 15.8vw, 78px); }
+      .doodle.one { left: 14%; }
+      .doodle.two { right: 12%; }
+      .reopen { top: calc(50% + min(41vw, 190px) + 46px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="scene" id="scene" aria-label="A little love letter">
+      <p class="invitation">Someone sent you a little love letter ♡</p>
+      <div class="paper" id="paper" aria-hidden="true">
+        <svg class="doodle one" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C16 29 6 22 7 15c.6-5 7-7 10-3l3 4 3-4c3-4 9-2 10 3 1 7-9 14-13 18Z"/></svg>
+        <svg class="doodle two" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C17 28 8 23 9 17c.5-4 5-6 8-3l3 3 3-3c3-3 7-1 8 3 1 6-8 11-11 15Z"/></svg>
+        <svg class="doodle three" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C16 28 9 24 10 18c.5-4 5-6 8-3l2 3 3-3c3-3 7-1 7 3 1 6-7 10-10 14Z"/></svg>
+        <h1 class="love-message">I Love You</h1>
+      </div>
+      <button class="envelope-button" id="openEnvelope" type="button" aria-label="Open your letter">
+        <span class="envelope-body" aria-hidden="true"></span>
+        <span class="flap" aria-hidden="true"></span>
+        <span class="seal" aria-hidden="true">♡</span>
+        <span class="open-label" aria-hidden="true">Open your letter ♡</span>
+      </button>
+      <button class="reopen" id="reopen" type="button" aria-label="Close the letter and return to the envelope">Close letter</button>
+      <p class="sr-only" id="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const scene = document.querySelector('#scene');
+      const openButton = document.querySelector('#openEnvelope');
+      const closeButton = document.querySelector('#reopen');
+      const paper = document.querySelector('#paper');
+      const status = document.querySelector('#status');
+      function openLetter() {
+        scene.classList.add('is-open');
+        paper.setAttribute('aria-hidden', 'false');
+        status.textContent = 'Letter opened. I Love You.';
+        window.setTimeout(() => closeButton.focus({ preventScroll: true }), 850);
+      }
+      function closeLetter() {
+        scene.classList.remove('is-open');
+        paper.setAttribute('aria-hidden', 'true');
+        status.textContent = 'Letter closed.';
+        openButton.focus({ preventScroll: true });
+      }
+      openButton.addEventListener('click', openLetter);
+      closeButton.addEventListener('click', closeLetter);
+    })();
+  </script>
+</body>
+</html>
