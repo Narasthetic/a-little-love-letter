@@ -61,7 +61,7 @@
       transition: opacity .45s ease, transform .45s ease;
     }
     .envelope-button {
-      width: min(76vw, 390px);
+      width: min(82vw, 430px);
       aspect-ratio: 1.56;
       position: relative;
       z-index: 3;
@@ -145,7 +145,7 @@
       z-index: 1;
       top: 50%;
       left: 50%;
-      width: min(78vw, 390px, calc((100svh - 178px) * .7048));
+      width: min(76vw, 390px, calc((100svh - 178px) * .7048));
       aspect-ratio: 148 / 210;
       display: grid;
       place-items: center;
@@ -156,7 +156,7 @@
       background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 28px, transparent 29px);
       box-shadow: 0 20px 48px rgba(107,74,70,.18), 0 2px 5px rgba(107,74,70,.1);
       opacity: 0;
-      transform: translate(-50%, -50%) translateY(74px) scale(.75);
+      transform: translate(-50%, -50%) translateY(158px) scale(.76);
       transition: opacity .4s ease, transform .86s cubic-bezier(.18,.75,.25,1) .18s;
       pointer-events: none;
     }
@@ -174,7 +174,7 @@
       padding: 0 7%;
       color: #ca7887;
       text-align: center;
-      font: 400 clamp(65px, 15.8vw, 100px)/.95 'Allura', 'Segoe Script', 'Brush Script MT', cursive;
+      font: 400 clamp(72px, 19vw, 116px)/.95 'Allura', 'Segoe Script', 'Brush Script MT', cursive;
       letter-spacing: -.045em;
       white-space: nowrap;
       text-shadow: 0 .5px rgba(147,75,88,.12);
@@ -217,21 +217,21 @@
     .scene.is-open .flap { transform: rotateX(180deg); z-index: 0; }
     .scene.is-open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
     .scene.is-open .envelope-button { opacity: 0; transform: translateY(105px) scale(.86); pointer-events: none; }
-    .scene.is-open .paper { z-index: 3; opacity: 1; transform: translate(-50%, -50%) translateY(-7px) scale(1); pointer-events: auto; }
+    .scene.is-open .paper { z-index: 4; opacity: 1; transform: translate(-50%, -50%) translateY(-7px) scale(1); pointer-events: auto; }
     .scene.is-open .reopen { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     @media (max-height: 650px) {
       .scene { min-height: calc(100svh - 36px); }
       .invitation { top: calc(50% - 163px); }
-      .envelope-button { width: min(66vw, 330px); }
+      .envelope-button { width: min(68vw, 360px); }
       .reopen { top: calc(50% + min(35vw, 168px) + 45px); }
     }
     @media (max-width: 420px) {
       .scene { min-height: calc(100svh - 36px); }
       .invitation { top: calc(50% - 180px); }
       .open-label { top: calc(100% + 21px); }
-      .paper { width: min(82vw, calc((100svh - 178px) * .7048)); }
-      .love-message { font-size: clamp(59px, 15.8vw, 78px); }
+      .paper { width: min(74vw, calc((100svh - 178px) * .7048)); }
+      .love-message { font-size: clamp(68px, 19vw, 92px); }
       .doodle.one { left: 14%; }
       .doodle.two { right: 12%; }
       .reopen { top: calc(50% + min(41vw, 190px) + 46px); }
@@ -286,3 +286,5 @@
   </script>
 </body>
 </html>
+
+
